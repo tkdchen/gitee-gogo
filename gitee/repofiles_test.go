@@ -93,3 +93,46 @@ func TestGetRawFileFileNameFromContentDisposition(t *testing.T) {
 		t.Errorf("got content %q, want %q", file.Content, "content")
 	}
 }
+
+func TestListDirectory(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if got, want := r.URL.Path, "/api/v5/repos/owner/repo/contents/"; got != want {
+			t.Errorf("request path = %q, want %q", got, want)
+		}
+		if got, want := r.URL.Query().Get("ref"), "main"; got != want {
+			t.Errorf("ref = %q, want %q", got, want)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`[
+			{"type":"file","size":12,"name":"README.md","path":"README.md","sha":"abc","url":"u","html_url":"h","download_url":"d"},
+			{"type":"file","size":34,"name":"main.py","path":"main.py","sha":"def","url":"u2","html_url":"h2","download_url":"d2"}
+		]`))
+	}))
+	defer srv.Close()
+
+	client := NewClient("token", srv.URL+APIVersionPrefix)
+	entities, resp, err := client.RepositoryFilesService.ListDirectory(context.Background(), "owner", "repo", "", "main")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if resp == nil {
+		t.Fatal("expected non-nil response")
+	}
+	if len(entities) != 2 {
+		t.Fatalf("got %d entities, want 2", len(entities))
+	}
+	for i, want := range []struct {
+		name string
+		size int64
+	}{
+		{name: "README.md", size: 12},
+		{name: "main.py", size: 34},
+	} {
+		if entities[i].Name == nil || *entities[i].Name != want.name {
+			t.Errorf("entities[%d].Name = %v, want %q", i, entities[i].Name, want.name)
+		}
+		if entities[i].Size == nil || *entities[i].Size != want.size {
+			t.Errorf("entities[%d].Size = %v, want %d", i, entities[i].Size, want.size)
+		}
+	}
+}

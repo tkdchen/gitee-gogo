@@ -25,6 +25,7 @@ Please note that Gitee does not provide an API for deleting a branch.
 
 - `GET /repos/{owner}/{repo}/raw/{path}` — `RepositoryFilesService.GetRawFile`
 - `GET /repos/{owner}/{repo}/contents/{path}` — `RepositoryFilesService.GetFileInfo`
+- `GET /repos/{owner}/{repo}/contents/{path}` — `RepositoryFilesService.ListDirectory`
 - `POST /repos/{owner}/{repo}/contents/{path}` — `RepositoryFilesService.CreateFile`
 - `PUT /repos/{owner}/{repo}/contents/{path}` — `RepositoryFilesService.UpdateFile`
 - `DELETE /repos/{owner}/{repo}/contents/{path}` — `RepositoryFilesService.DeleteFile`

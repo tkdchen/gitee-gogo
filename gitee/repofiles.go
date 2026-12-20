@@ -245,3 +245,40 @@ func (s *RepositoryFilesService) GetFileInfo(ctx context.Context, owner, repo, p
 	}
 	return fileInfo, resp, nil
 }
+
+type DirectoryEntity struct {
+	Type        *string    `json:"type,omitempty"`
+	Size        *int64     `json:"size,omitempty"`
+	Name        *string    `json:"name,omitempty"`
+	Path        *string    `json:"path,omitempty"`
+	Sha         *string    `json:"sha,omitempty"`
+	URL         *string    `json:"url,omitempty"`
+	HtmlURL     *string    `json:"html_url,omitempty"`
+	DownloadURL *string    `json:"download_url,omitempty"`
+	Links       *SlimLinks `json:"_links,omitempty"`
+}
+
+// ListDirectory lists entities from a specified path. Path can be relative to the root of repository
+// or / to list the entities from root directory.
+// Reference: https://gitee.com/api/v5/swagger#/getV5ReposOwnerRepoContents(Path)
+func (s *RepositoryFilesService) ListDirectory(ctx context.Context, owner, repo, path, ref string) ([]*DirectoryEntity, *Response, error) {
+	urlPath := fmt.Sprintf("repos/%v/%v/contents/%v", owner, repo, path)
+	endpointUrl, _ := url.Parse(urlPath)
+	params := endpointUrl.Query()
+	if ref != "" {
+		params.Set("ref", ref)
+	}
+	endpointUrl.RawQuery = params.Encode()
+
+	req, err := s.client.NewRequest(http.MethodGet, endpointUrl.String(), nil)
+	if err != nil {
+		return nil, nil, err
+	}
+	var entities []*DirectoryEntity
+	resp, err := s.client.Do(ctx, req, &entities)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return entities, resp, nil
+}
