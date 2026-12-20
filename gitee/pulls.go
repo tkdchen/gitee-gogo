@@ -77,10 +77,16 @@ type PullRequest struct {
 }
 
 func (pr *PullRequest) GetId() int64 {
+	if pr.Id == nil {
+		return 0
+	}
 	return *pr.Id
 }
 
 func (pr *PullRequest) GetHtmlURL() string {
+	if pr.HtmlUrl == nil {
+		return ""
+	}
 	return *pr.HtmlUrl
 }
 

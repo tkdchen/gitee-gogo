@@ -264,14 +264,23 @@ type DirectoryEntity struct {
 }
 
 func (d *DirectoryEntity) GetType() string {
+	if d.Type == nil {
+		return ""
+	}
 	return *d.Type
 }
 
 func (d *DirectoryEntity) GetPath() string {
+	if d.Path == nil {
+		return ""
+	}
 	return *d.Path
 }
 
 func (d *DirectoryEntity) GetDownloadURL() string {
+	if d.DownloadURL == nil {
+		return ""
+	}
 	return *d.DownloadURL
 }
 

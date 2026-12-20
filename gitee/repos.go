@@ -83,14 +83,23 @@ type Repository struct {
 }
 
 func (r *Repository) IsPublic() bool {
+	if r.Public == nil {
+		return false
+	}
 	return *r.Public
 }
 
 func (r *Repository) IsPrivate() bool {
+	if r.Private == nil {
+		return false
+	}
 	return *r.Private
 }
 
 func (r *Repository) GetDefaultBranch() string {
+	if r.DefaultBranch == nil {
+		return ""
+	}
 	return *r.DefaultBranch
 }
 
@@ -141,10 +150,16 @@ type CompareResult struct {
 }
 
 func (r *CompareResult) GetCommits() []Commit {
+	if r.Commits == nil {
+		return nil
+	}
 	return *r.Commits
 }
 
 func (r *CompareResult) GetFiles() []File {
+	if r.Files == nil {
+		return nil
+	}
 	return *r.Files
 }
 
