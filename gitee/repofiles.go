@@ -14,6 +14,11 @@ import (
 	"github.com/google/go-querystring/query"
 )
 
+const (
+	DirectoryEntityFile = "file"
+	DirectoryEntityDir  = "dir"
+)
+
 type RepositoryFile struct {
 	FileName string
 	Content  string
