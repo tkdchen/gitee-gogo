@@ -258,6 +258,18 @@ type DirectoryEntity struct {
 	Links       *SlimLinks `json:"_links,omitempty"`
 }
 
+func (d *DirectoryEntity) GetType() string {
+	return *d.Type
+}
+
+func (d *DirectoryEntity) GetPath() string {
+	return *d.Path
+}
+
+func (d *DirectoryEntity) GetDownloadURL() string {
+	return *d.DownloadURL
+}
+
 // ListDirectory lists entities from a specified path. Path can be relative to the root of repository
 // or / to list the entities from root directory.
 // Reference: https://gitee.com/api/v5/swagger#/getV5ReposOwnerRepoContents(Path)
