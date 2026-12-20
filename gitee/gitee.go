@@ -89,3 +89,13 @@ func NewClientWithOptions(token, baseUrl string, opts ClientOptions) *Client {
 	c.WebhooksService = &WebhooksService{client: c}
 	return c
 }
+
+// String returns a pointer to s.
+func String(s string) *string {
+	return &s
+}
+
+// Int returns a pointer to n.
+func Int(n int) *int {
+	return &n
+}
